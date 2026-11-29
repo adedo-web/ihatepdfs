@@ -1,6 +1,17 @@
 # iHatePDFs
 
-The iHatePDFs web app, built with Next.js and TypeScript.
+A browser-based PDF toolbox built with Next.js, TypeScript, and Tailwind CSS.
+
+## PDF tools
+
+- Merge multiple PDFs in your chosen order.
+- Extract pages by number or range.
+- Reorder all pages by listing their new order.
+- Rotate every page by 90°, 180°, or 270°.
+- Delete selected pages while keeping the rest.
+- Add a text watermark to every page.
+
+Documents are handled in the browser and are not uploaded by this app.
 
 ## Getting started
 
@@ -20,4 +31,4 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 - `pnpm start` serves the production build.
 - `pnpm lint` runs ESLint.
 
-This project uses the Next.js App Router, Tailwind CSS, and TypeScript.
+The project uses the Next.js App Router, `pdf-lib` for editing, and `pdfjs-dist` for PDF rendering features.
