@@ -1,5 +1,5 @@
 import type { ChangeEvent, DragEvent, RefObject } from "react";
-import { ToolIcon } from "./tool-config";
+import { ArrowUpRight, Upload } from "lucide-react";
 
 export function FileDropzone({
   inputRef,
@@ -29,9 +29,9 @@ export function FileDropzone({
     <>
       <input ref={inputRef} accept="application/pdf,.pdf" multiple={allowsMultiple} onChange={handleChange} type="file" className="visually-hidden" />
       <div className={`drop-zone${isDragging ? " dragging" : ""}`} onDragEnter={(event) => { event.preventDefault(); onDragStateChange(true); }} onDragOver={(event) => event.preventDefault()} onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) onDragStateChange(false); }} onDrop={handleDrop}>
-        <div className="upload-icon"><ToolIcon size={25}><path d="M12 16V4m-4 4 4-4 4 4" /><path d="M20 16.5v3A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-3" /></ToolIcon></div>
+        <div className="upload-icon"><Upload aria-hidden="true" size={21} strokeWidth={1.7} /></div>
         <div className="drop-copy"><strong>{isDragging ? "Drop them right here" : "Drop your PDF files here"}</strong><span>or <button className="browse-link" onClick={() => inputRef.current?.click()} type="button">browse files</button> from your device</span></div>
-        <span className="pdf-chip">PDF <span>↗</span></span>
+        <span className="pdf-chip">PDF <ArrowUpRight aria-hidden="true" size={11} strokeWidth={1.7} /></span>
       </div>
     </>
   );
