@@ -32,21 +32,24 @@ export default function PdfWorkspace() {
       <main className="page-content" id="tools">
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow"><span /> YOUR PDF SIDEKICK</p>
-            <h1>PDFs are a pain.<br /><em>Let’s fix that.</em></h1>
-            <p className="hero-description">The little tools that make document busywork disappear. No account. No upload. Just done.</p>
+            <p className="eyebrow"><span /> A SMALL STUDIO FOR PDFs</p>
+            <h1>Paperwork,<br /><em>back in its place.</em></h1>
+            <p className="hero-description">A calmer way to handle the files that get in your way. Choose a tool, make your edit, and carry on.</p>
           </div>
           <div className="hero-art" aria-hidden="true">
-            <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="paper paper-back"><span /><span /><span /></div>
-            <div className="paper paper-front"><b>PDF</b><span /><span /><i>✦</i></div>
-            <div className="spark spark-a">✳</div><div className="spark spark-b">✦</div>
+            <div className="art-grid" />
+            <div className="art-ring ring-one" /><div className="art-ring ring-two" />
+            <div className="art-selection"><i className="corner corner-tl" /><i className="corner corner-tr" /><i className="corner corner-bl" /><i className="corner corner-br" />
+              <div className="art-page"><div className="art-page-top"><span>IH / 01</span><span>DOCUMENT STUDY</span></div><div className="art-page-rule" /><b>PDF</b><div className="art-page-lines"><i /><i /><i /></div><div className="art-page-foot">EDITED ON THIS DEVICE <span>✳</span></div></div>
+            </div>
+            <span className="art-label label-one">01 — EDIT</span><span className="art-label label-two">100% LOCAL</span>
+            <span className="art-sticker sticker-coral">✳</span><span className="art-sticker sticker-yellow">✦</span>
           </div>
         </section>
 
         <div className="workspace-heading">
-          <div><span className="section-kicker">THE TOOLBOX</span><h2>What do you need to do?</h2></div>
-          <span className="tool-count">06 <span>TOOLS</span></span>
+          <div><span className="section-kicker">THE TOOLBOX <i>—</i> 01 / 06</span><h2>Make your next move.</h2></div>
+          <span className="tool-count">A little less busywork.</span>
         </div>
 
         <div className="workspace-grid">
