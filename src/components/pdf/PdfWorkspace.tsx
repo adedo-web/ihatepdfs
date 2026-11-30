@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowDown, ArrowUp, ArrowUpRight, CircleAlert, CircleCheck, Download, FileText, LockKeyhole, Sparkles, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { usePdfWorkspace } from "@/hooks/usePdfWorkspace";
-import { formatFileSize, ToolIcon as Icon, tools } from "./tool-config";
+import { formatFileSize, ToolIcon, tools } from "./tool-config";
 import { FileDropzone } from "./FileDropzone";
 import { ToolSidebar } from "./ToolSidebar";
 
@@ -24,9 +25,9 @@ export default function PdfWorkspace() {
   return (
     <div className="app-shell">
       <header className="site-header">
-        <Link className="brand" href="/" aria-label="iHatePDFs home"><span className="brand-mark">i.</span>hate<span className="brand-light">pdfs</span></Link>
+        <Link className="brand" href="/" aria-label="iHatePDFs home">iHate<span className="brand-light">PDFs</span></Link>
         <div className="header-note"><span className="secure-dot" /> Private by design <span className="header-divider">·</span> Files stay on your device</div>
-        <a className="header-link" href="#tools">Explore tools <span aria-hidden="true">↘</span></a>
+        <a className="header-link" href="#tools">Explore tools <ArrowUpRight aria-hidden="true" size={13} strokeWidth={1.7} /></a>
       </header>
 
       <main className="page-content" id="tools">
@@ -40,10 +41,10 @@ export default function PdfWorkspace() {
             <div className="art-grid" />
             <div className="art-ring ring-one" /><div className="art-ring ring-two" />
             <div className="art-selection"><i className="corner corner-tl" /><i className="corner corner-tr" /><i className="corner corner-bl" /><i className="corner corner-br" />
-              <div className="art-page"><div className="art-page-top"><span>IH / 01</span><span>DOCUMENT STUDY</span></div><div className="art-page-rule" /><b>PDF</b><div className="art-page-lines"><i /><i /><i /></div><div className="art-page-foot">EDITED ON THIS DEVICE <span>✳</span></div></div>
+              <div className="art-page"><div className="art-page-top"><span>IH / 01</span><span>DOCUMENT STUDY</span></div><div className="art-page-rule" /><b>PDF</b><div className="art-page-lines"><i /><i /><i /></div><div className="art-page-foot">EDITED ON THIS DEVICE <Sparkles aria-hidden="true" size={9} strokeWidth={1.7} /></div></div>
             </div>
             <span className="art-label label-one">01 — EDIT</span><span className="art-label label-two">100% LOCAL</span>
-            <span className="art-sticker sticker-coral">✳</span><span className="art-sticker sticker-yellow">✦</span>
+            <span className="art-sticker sticker-coral"><Sparkles aria-hidden="true" size={18} strokeWidth={1.5} /></span><span className="art-sticker sticker-yellow"><Sparkles aria-hidden="true" size={17} strokeWidth={1.5} /></span>
           </div>
         </section>
 
@@ -57,7 +58,7 @@ export default function PdfWorkspace() {
 
           <section className="editor-card" aria-labelledby="tool-heading">
             <div className="editor-heading">
-              <div className="active-tool-icon"><Icon size={22}>{currentTool.icon}</Icon></div>
+              <div className="active-tool-icon"><ToolIcon icon={currentTool.icon} size={21} /></div>
               <div><p className="section-kicker">READY WHEN YOU ARE</p><h2 id="tool-heading">{currentTool.label}</h2></div>
               <span className="local-badge"><span className="secure-dot" /> LOCAL</span>
             </div>
@@ -77,10 +78,10 @@ export default function PdfWorkspace() {
                 <ol className="file-list">
                   {files.map((file, index) => (
                     <li className="file-row" key={`${file.name}-${file.lastModified}-${index}`}>
-                      <span className="file-type-icon"><Icon size={18}><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M14 3v5h5M8 14h7m-7 3h7" /></Icon></span>
+                      <span className="file-type-icon"><FileText aria-hidden="true" size={17} strokeWidth={1.7} /></span>
                       <span className="file-details"><strong title={file.name}>{file.name}</strong><small>{formatFileSize(file.size)} <i>·</i> PDF document</small></span>
-                      {operation === "merge" && <span className="sort-controls"><button aria-label={`Move ${file.name} up`} disabled={index === 0} onClick={() => moveFile(index, -1)} type="button">↑</button><button aria-label={`Move ${file.name} down`} disabled={index === files.length - 1} onClick={() => moveFile(index, 1)} type="button">↓</button></span>}
-                      <button className="remove-file" aria-label={`Remove ${file.name}`} onClick={() => removeFile(index)} type="button"><Icon size={17}><path d="m6 6 12 12M18 6 6 18" /></Icon></button>
+                      {operation === "merge" && <span className="sort-controls"><button aria-label={`Move ${file.name} up`} disabled={index === 0} onClick={() => moveFile(index, -1)} type="button"><ArrowUp aria-hidden="true" size={14} strokeWidth={1.7} /></button><button aria-label={`Move ${file.name} down`} disabled={index === files.length - 1} onClick={() => moveFile(index, 1)} type="button"><ArrowDown aria-hidden="true" size={14} strokeWidth={1.7} /></button></span>}
+                      <button className="remove-file" aria-label={`Remove ${file.name}`} onClick={() => removeFile(index)} type="button"><X aria-hidden="true" size={16} strokeWidth={1.7} /></button>
                     </li>
                   ))}
                 </ol>
@@ -91,14 +92,14 @@ export default function PdfWorkspace() {
             {operation === "rotate" && <label className="field-label">Rotation <select onChange={(event) => setRotation(Number(event.target.value) as 90 | 180 | 270)} value={rotation}><option value={90}>90° clockwise</option><option value={180}>180°</option><option value={270}>270° clockwise</option></select></label>}
             {operation === "watermark" && <label className="field-label">Watermark text <input maxLength={80} onChange={(event) => setWatermark(event.target.value)} placeholder="For review" value={watermark} /></label>}
 
-            {error && <p className="error-message" role="alert"><span aria-hidden="true">!</span>{error}</p>}
-            {download && <div className="success-message" role="status"><span className="success-check">✓</span><span><strong>Your PDF is ready</strong><small>{download.name}</small></span><a download={download.name} href={download.href}>Download <span aria-hidden="true">↓</span></a></div>}
-            <div className="editor-actions"><button className="primary-button" disabled={isProcessing || files.length === 0} onClick={processPdf} type="button">{isProcessing ? <><span className="spinner" /> Working on it…</> : <>{currentTool.label}<span aria-hidden="true">↗</span></>}</button><span className="action-note">No uploads. No account. No fuss.</span></div>
-            <div className="editor-footnote"><span className="lock-icon"><Icon size={15}><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></Icon></span>Your documents never leave this browser.</div>
+            {error && <p className="error-message" role="alert"><CircleAlert aria-hidden="true" size={17} strokeWidth={1.7} />{error}</p>}
+            {download && <div className="success-message" role="status"><CircleCheck aria-hidden="true" className="success-check" size={21} strokeWidth={1.7} /><span><strong>Your PDF is ready</strong><small>{download.name}</small></span><a download={download.name} href={download.href}>Download <Download aria-hidden="true" size={14} strokeWidth={1.7} /></a></div>}
+            <div className="editor-actions"><button className="primary-button" disabled={isProcessing || files.length === 0} onClick={processPdf} type="button">{isProcessing ? <><span className="spinner" /> Working on it…</> : <>{currentTool.label}<ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.7} /></>}</button><span className="action-note">No uploads. No account. No fuss.</span></div>
+            <div className="editor-footnote"><LockKeyhole aria-hidden="true" className="lock-icon" size={14} strokeWidth={1.7} />Your documents never leave this browser.</div>
           </section>
         </div>
 
-        <footer className="page-footer"><span>i.hate.pdfs <span>✳</span></span><span>Less file drama, more getting on with it.</span></footer>
+        <footer className="page-footer"><span>i.hate.pdfs <Sparkles aria-hidden="true" size={11} strokeWidth={1.7} /></span><span>Less file drama, more getting on with it.</span></footer>
       </main>
     </div>
   );

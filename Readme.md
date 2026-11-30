@@ -31,4 +31,4 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 - `pnpm start` serves the production build.
 - `pnpm lint` runs ESLint.
 
-The project uses the Next.js App Router, `pdf-lib` for editing, and `pdfjs-dist` for PDF rendering features.
+The project uses the Next.js App Router, `pdf-lib` for editing, `pdfjs-dist` for PDF rendering features, and Lucide React for consistent SVG icons.
