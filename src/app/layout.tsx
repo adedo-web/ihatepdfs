@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -13,11 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "iHatePDFs",
-  description: "A fresh start for iHatePDFs, built with Next.js.",
+  title: "iHatePDFs — simple PDF tools",
+  description: "Merge, reorder, rotate, extract, delete, and watermark PDFs in your browser.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
